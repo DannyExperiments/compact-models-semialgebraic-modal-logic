@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radial collars in the compact models</title>
+<style>
+body {font: 1rem/1.55 system-ui, sans-serif; max-width: 52rem; margin: 3rem auto; padding: 0 1.25rem; background: #f7f7f3; color: #14272a}
+h1,h2 {line-height: 1.15}
+section {background: white; border: 1px solid #c3d5d4; border-radius: .6rem; padding: 1rem 1.3rem; margin: 1rem 0}
+.rail {display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: .4rem; text-align: center; margin: 1.2rem 0}
+.seg {background: #d4eae7; border-top: .2rem solid #157065; padding: .5rem .15rem}
+.mark {font-weight: 650; border-bottom: .15rem solid #a34428; padding: .4rem .15rem}
+code {font-size: .98em}
+</style>
+</head>
+<body>
+<h1>Radial collars in the compact models</h1>
+<p>Read each row at one fixed fiber coordinate <i>u</i>. The full chart includes the same semialgebraic fiber <i>F</i> at every position.</p>
+<section>
+<h2>The double has a two-sided seam</h2>
+<div class="rail"><div class="seg">Negative sheet<br>t &lt; 0</div><div class="mark">Seam<br>t = 0</div><div class="seg">Positive sheet<br>t &gt; 0</div></div>
+<p>The chart sends <code>(u,t)</code> to <code>(H(u,R−t²),t)</code>. Translating the interval coordinate sends the seam to any specified open radial neighborhood at <code>(u,s)</code>, for <code>s ≥ R</code>.</p>
+</section>
+<section>
+<h2>A single truncation uses two maps</h2>
+<div class="rail"><div class="seg">Fixed interior<br>r ≤ a</div><div class="mark">Band<br>a &lt; r &lt; R</div><div class="seg">Exterior<br>r &gt; R</div></div>
+<p><strong>Fold.</strong> Fix the truncation, including the seam <code>r = R</code>. Fold the exterior backwards onto the open band. This continuous open surjection transfers validity from the original space to the truncation.</p>
+<p><strong>Compress.</strong> Fix <code>r ≤ a</code>. Compress the whole interval <code>(a,∞)</code> increasingly onto the open band. This homeomorphism onto an open subspace transfers validity from the truncation back to the original space.</p>
+<p><strong>Retract.</strong> Move each exterior point to <code>r = R</code> along its fiber. This separate homotopy fixes the entire truncation.</p>
+</section>
+</body>
+</html>

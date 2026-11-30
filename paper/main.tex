@@ -1,0 +1,150 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amsthm}
+\usepackage[T1]{fontenc}\usepackage{amssymb}\usepackage[hidelinks]{hyperref}
+\usepackage[hmargin=1in,top=.9in,bottom=.9in]{geometry}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Logsa}{\operatorname{Log}_{\rm sa}}
+\newcommand{\R}{\mathbb{R}}
+\raggedbottom
+\title{Compact models for semialgebraic modal logic}
+\date{30 November 2026}
+\begin{document}
+\begin{abstract}
+Every closed semialgebraic set has the modal logic of a compact
+polyhedron, answering a question of Simon Kreuzer. One compact model
+matches all pointed semialgebraic open neighborhood types by doubling a
+radial truncation. A second approach identifies the logic of a single
+large truncation and preserves the semialgebraic homotopy type. The
+latter conclusion extends to locally closed semialgebraic sets.
+\end{abstract}
+\maketitle
+
+\section{Statement and local semantics}
+For a semialgebraic space $X$, write $\Logsa(X)$ for the formulas valid
+under all valuations by semialgebraic subsets of $X$, with the modality
+interpreted as relative topological closure. Polyhedral logic uses
+polyhedral valuations in the sense of \cite{kreuzer}. Kreuzer asks
+whether a closed semialgebraic set can have a semialgebraic logic that
+is not polyhedral \cite[printed p.~81, after Corollary 5.65]{kreuzer}.
+
+\begin{theorem}
+For every closed semialgebraic $X\subseteq\R^n$ there is a compact
+polyhedron with the same logic as $X$. Every sufficiently large
+radial truncation of $X$ is a semialgebraic strong deformation
+retract with the same semialgebraic logic. Every locally closed
+semialgebraic set has the logic and semialgebraic homotopy type of
+one compact polyhedron.
+\end{theorem}
+
+\begin{lemma}
+Restriction to a relatively open semialgebraic subspace commutes
+with formula evaluation, and every semialgebraic valuation there
+extends to the ambient semialgebraic space. Consequently, matching
+pointed semialgebraic open neighborhoods in both directions gives
+equality of logics.
+\end{lemma}
+\begin{proof}
+If $U$ is relatively open in $X$, then
+$U\cap\overline{S}^{\,X}=\overline{U\cap S}^{\,U}$.
+Restriction also preserves Boolean operations, so induction proves the
+evaluation statement. Extend a valuation by setting each variable false
+outside $U$. A pointed semialgebraic homeomorphism transports valuations
+and preserves evaluation. A failed formula can thus be transported at
+any point with a matching neighborhood.
+\end{proof}
+
+\section{The radial double}
+A bounded closed semialgebraic set is compact, so the compact comparison
+of \cite[Theorem 5.59]{kreuzer} applies directly, with the empty space
+represented by the empty polyhedron. Suppose $X$ is unbounded. For
+$r(x)=\lVert x\rVert^2$, Hardt's triviality theorem \cite{hardt}
+gives a semialgebraic homeomorphism
+\[
+ H:F\times(r_0,\infty)\longrightarrow X\cap\{r>r_0\},
+ \qquad r(H(u,s))=s.
+\]
+Choose $R>\max(r_0,0)$ and $\epsilon>0$ with $R-\epsilon>r_0$.
+The space $Y=\{(x,t): x\in X,\ t^2=R-r(x)\}$ is closed and bounded
+in $\R^{n+1}$ and hence compact. Its two open sheets $t>0$ and $t<0$
+each project homeomorphically and semialgebraically onto $X\cap\{r<R\}$.
+Over the seam $t=0$ the chart
+\[
+ (u,t)\longmapsto (H(u,R-t^2),t),\qquad |t|<\sqrt{\epsilon},
+\]
+is a semialgebraic homeomorphism onto the relatively open collar
+$Y\cap\{|t|<\sqrt{\epsilon}\}$. The inverse keeps $t$ and retrieves the
+fiber coordinate of $x$ via $H^{-1}$.
+
+Each seam point at fiber coordinate $u$ has a pointed open neighborhood
+matching that of $H(u,R)$ in $X$, by translation of the interval
+coordinate and shrinking the intervals if necessary. For any $s\ge R$,
+the same chart matches $H(u,s)$ with the seam point at $u$. Points below
+$R$ in $X$ and off the seam of $Y$ match by the sheet projections. This
+checks both directions needed by the lemma. Thus $\Logsa(X)=\Logsa(Y)$.
+The compact comparison theorem gives equality with the polyhedral
+logic of a compact polyhedron triangulating $Y$. This last step uses
+the theorem comparing valuation classes.
+
+\section{One truncation preserves logic and homotopy}
+Let $r_0<a<R$ and set $K=X\cap\{r\le R\}$. Three maps in the same
+product chart have different roles.
+
+\smallskip
+\noindent\textbf{The open fold.}
+Fix $K$ and send $(u,s)$ for $s>R$ to
+$(u,a+(R-a)/(1+s-R))$. This map is continuous and semialgebraic by
+pasting at $R$. On the exterior it is a homeomorphism onto the open
+band $a<r<R$ of $K$. For any relatively open $O$ in $X$, its image
+is the union of $O\cap K$ and the image of $O\cap\{r>R\}$, both
+relatively open in $K$. Thus the fold $p$ is a continuous open
+surjection. Continuity gives
+$\overline{p^{-1}S}\subseteq p^{-1}\overline S$. For the reverse
+inclusion, every open neighborhood of a point in $p^{-1}\overline S$
+has open image meeting $S$. Accordingly inverse image preserves
+closure and Boolean operations. Pullback of valuations, with
+surjectivity on points, gives $\Logsa(X)\subseteq\Logsa(K)$.
+
+\smallskip
+\noindent\textbf{The open compression.}
+Fix $r\le a$ and send $(u,s)$ for $s>a$ to
+$(u,a+(R-a)(s-a)/(1+s-a))$. The interval map increases continuously
+from $a$ to $R$, the latter endpoint excluded. It gives a
+semialgebraic homeomorphism from $X$ onto $K\cap\{r<R\}$, a relatively
+open subspace of $K$. The restriction lemma gives
+$\Logsa(K)\subseteq\Logsa(X)$.
+
+\smallskip
+\noindent\textbf{The deformation retraction.}
+Fix $K$. At time $\tau\in[0,1]$ send $(u,s)$ for $s\ge R$ to
+$(u,(1-\tau)s+\tau R)$. This is a semialgebraic homotopy, continuous
+along $s=R$, with terminal image $K$. Triangulation and the compact
+comparison theorem give one polyhedron with the requested logic
+and homotopy type.
+
+\section{Locally closed sets}
+For a locally closed semialgebraic $Z\subseteq\R^n$, the boundary
+remainder $D=\overline Z\setminus Z$ is closed and semialgebraic.
+When $D$ is empty, apply the closed case. Otherwise
+$z\mapsto(z,1/\operatorname{dist}(z,D))$ defines a semialgebraic
+homeomorphism onto its graph with inverse the first projection.
+The graph is closed. Indeed a limit of points on the graph must
+project into $\overline Z$, and projection into $D$ would make
+the last coordinate unbounded. The distance function is continuous
+and semialgebraic. This is the classical closed embedding
+\cite[Proposition 3.4]{delfs}. Apply the closed case to the graph
+and pull back the strong deformation retract to $Z$.
+
+\section{Relation to the source}
+Kreuzer's compact comparison theorem and Euclidean fold
+\cite[Theorems 5.59 and 5.64]{kreuzer} supply the compact step and
+the closest precursor to the fold. Hardt's theorem supplies the
+product structure of an arbitrary semialgebraic radial end.
+The double checks both pointed local comparisons at a two-sided
+seam, while the truncation argument obtains the two logical
+inclusions from different maps. Historical priority remains
+unverified.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}
