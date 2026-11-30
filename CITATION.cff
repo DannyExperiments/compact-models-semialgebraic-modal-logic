@@ -1,12 +1,17 @@
+---
 cff-version: 1.2.0
-message: "Cite this private manuscript by author and title."
+message: Cite this version of the manuscript and proof archive.
 type: software
-title: "Compact models for semialgebraic modal logic"
+title: Compact models for semialgebraic modal logic
 authors:
-  - name: DannyExperiments
-version: "0.1.0"
+- name: DannyExperiments
+version: 1.0.0
 preferred-citation:
   type: article
-  title: "Compact models for semialgebraic modal logic"
+  title: Compact models for semialgebraic modal logic
   authors:
-    - name: DannyExperiments
+  - name: DannyExperiments
+  doi: 10.5281/zenodo.24666115
+  year: 2026
+doi: 10.5281/zenodo.24666115
+repository-code: https://github.com/DannyExperiments/compact-models-semialgebraic-modal-logic

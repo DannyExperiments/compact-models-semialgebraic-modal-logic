@@ -1,3 +1,3 @@
-# Status
+# Review status
 
-Private draft with analytic proof, local checks and partial semantic formalization. Independent mathematical review and historical priority remain open.
+The manuscript received internal mathematical and literature review. The frozen source includes the proof, finite checks and scoped Lean verification. External peer review and historical priority remain open. [Version DOI](https://doi.org/10.5281/zenodo.24666115).
